@@ -53,7 +53,7 @@ Prioridad: alta.
 - [x] Crear repositories para acceso a datos.
 - [x] Crear schemas para validación de datos.
 - [x] Organizar el proyecto mediante paquetes Python (__init__.py).
-- [ ] Añadir pruebas básicas.
+- [x] Añadir pruebas básicas.
 - [ ] Documentar cómo ejecutar el backend.
 
 ---
@@ -77,7 +77,7 @@ Prioridad: alta.
 - [x] Crear el modelo de perfiles.
 - [x] Crear las tablas users y profiles en PostgreSQL.
 - [x] Implementar la relación entre usuarios y perfiles.
-- [ ] Configurar migraciones con Alembic.
+- [x] Configurar migraciones con Alembic.
 - [ ] Crear la tabla de seguimiento de peso.
 - [ ] Crear la tabla de objetivos nutricionales.
 - [ ] Crear la tabla de alimentos.
@@ -94,7 +94,7 @@ Prioridad: alta.
 Prioridad: alta.
 
 - [x] Crear el registro de usuarios.
-- [ ] Crear el flujo de completar perfil tras el registro.
+- [x] Crear el flujo de completar perfil tras el registro.
 - [x] Proteger las contraseñas mediante hash.
 - [x] Evitar el registro de correos duplicados.
 - [x] Crear un schema seguro para devolver usuarios.
@@ -110,12 +110,12 @@ Prioridad: alta.
 - [x] Buscar usuarios por identificador en PostgreSQL.
 - [x] Crear el endpoint protegido GET /users/me.
 - [x] Rechazar tokens inválidos, manipulados o caducados.
-- [ ] Crear el cierre de sesión.
-- [ ] Consultar el perfil.
-- [ ] Modificar el perfil.
+- [x] Crear el cierre de sesión.
+- [x] Consultar el perfil.
+- [x] Modificar el perfil.
 - [ ] Configurar idioma preferido.
 - [x] Validar los datos enviados por el usuario.
-- [ ] Añadir pruebas automatizadas de autenticación.
+- [x] Añadir pruebas automatizadas de autenticación.
 
 ---
 
