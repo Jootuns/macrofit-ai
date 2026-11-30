@@ -62,3 +62,23 @@ def test_login_invalid_credentials_returns_401(client):
 
     # Credenciales incorrectas: no debe revelar si falló el email o la contraseña
     assert response.status_code == 401
+
+def test_logout_revokes_token(client):
+    client.post("/auth/register", json=_user_payload(email="logout@example.com"))
+    login = client.post(
+        "/auth/login",
+        json={"email": "logout@example.com", "password": "Password123"},
+    )
+    token = login.json()["access_token"]
+
+#Cabecera con el token
+    headers = {"Authorization": f"Bearer {token}"}
+
+    logout_response = client.post("/auth/logout", headers=headers)
+    assert logout_response.status_code == 204
+
+# El mismo token ya no debe funcionar tras el logout
+    profile_response = client.get("/users/me/profile", headers=headers)
+    assert profile_response.status_code == 401
+    assert profile_response.json()["detail"] == "Token revocado."
+

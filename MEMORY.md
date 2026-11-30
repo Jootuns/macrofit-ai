@@ -4,12 +4,12 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 
 ## Estado actual
 
-- Backend en Fase 3 de 14: auth (registro, login, JWT) funcionando.
+- Backend en Fase 3 de 14: auth completo (registro, login, JWT, logout con blacklist).
 - Perfil completo: GET, POST (crear) y PATCH /users/me/profile.
-- Tests (pytest + TestClient): auth y perfil cubiertos; DB de test separada (`macrofit_ai_test`) con `create_all/drop_all` por test.
-- Alembic configurado (`alembic.ini`, `migrations/env.py`) con baseline inicial (`b85f950f2c68`).
+- Tests (pytest + TestClient): auth, logout y perfil cubiertos; DB de test separada (`macrofit_ai_test`) con `create_all/drop_all` por test.
+- Alembic configurado con baseline (`b85f950f2c68`) y migración `revoked_tokens` (`09530832a1c2`).
 - Arquitectura en capas: api → services → repositories → models.
-- Sin Docker ni CI/CD todavía (siguiente: logout).
+- Sin Docker ni CI/CD todavía.
 
 ## Decisiones (y por qué)
 
@@ -31,13 +31,14 @@ Memoria del proyecto entre sesiones. Máximo ~50 líneas: resume o elimina lo qu
 - Probar endpoints con uvicorn real, no solo con import checks.
 - Tests: DB separada + fixtures que crean/borran esquema por test; override de `get_db`; no mezclar deps de dev en `requirements.txt`.
 - Alembic: `env.py` usa `settings`/`Base.metadata`; escapar `%` en URL (`%%`) por configparser; si DB ya tiene tablas, `stamp`/baseline con cuidado.
+- Logout JWT robusto: añadir `jti` al token, guardar revocados en `revoked_tokens` y comprobar blacklist en la dependencia de auth.
 - Nunca loguear datos sensibles.
 
 ## Próximos pasos
 
-1. Endpoint de logout (decidir enfoque JWT stateless: blacklist/cliente).
-2. Docker: docker-compose.yml + Dockerfile.
-3. Fase 4: cálculo de calorías/macros (Mifflin-St Jeor) con SDD.
+1. Docker: docker-compose.yml + Dockerfile.
+2. Fase 4: cálculo de calorías/macros (Mifflin-St Jeor) con SDD.
+3. Revisar/refactorizar coherencia de capas (repositorios vs servicios) antes de escalar.
 
 ## Herramientas configuradas
 

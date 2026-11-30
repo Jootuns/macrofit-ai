@@ -4,6 +4,7 @@ logger = logging.getLogger(__name__)
 
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
+from datetime import datetime
 
 from app.core.security import (
     create_access_token,
@@ -11,6 +12,7 @@ from app.core.security import (
     verify_password,
 )
 from app.repositories.user_repository import create_user, get_user_by_email
+from app.repositories.token_repository import revoke_token
 from app.schemas.auth import LoginRequest, RegisterRequest
 
 
@@ -77,3 +79,14 @@ def login_user(
         "access_token": access_token,
         "token_type": "bearer",
     }
+
+def logout_user(
+        db: Session,
+        jti: str,
+        expires_at: datetime,
+):
+    return revoke_token(
+        db=db,
+        jti=jti,
+        expires_at=expires_at,
+    )
